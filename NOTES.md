@@ -1,5 +1,9 @@
 # Notes
 
+## Main files
+
+- [`t5.nss`](./CG2526-compatible_extracted/t5.nss): Main AI script for our team.
+
 ## Edit in VSCode
 
 Link to toolset for extracting .mod files: [NWN Toolset](https://github.com/niv/neverwinter.nim)
