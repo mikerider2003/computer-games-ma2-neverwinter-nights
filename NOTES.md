@@ -1,5 +1,12 @@
 # Notes
 
+## Possible adaptive strategies
+
+- Count enemies on doubler
+  We can either:
+  - Reinforce the doubler
+  - Change focus to 3rd altar
+
 ## Main files
 
 - [`t1.nss`](./CG2526-compatible_extracted/t1.nss): Default AI script.

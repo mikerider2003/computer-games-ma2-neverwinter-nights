@@ -4,6 +4,63 @@
 // Define the name of your team. This will be displayed in the game UI.
 const string TEAM_NAME = "SPECIAL";
 
+
+// -----------------------------------------------------------------------------
+// COUNT ENEMIES NEAR DOUBLER
+// -----------------------------------------------------------------------------
+int CountEnemiesOnDoubler(object oPC = OBJECT_SELF)
+{
+    object oDoubler = GetObjectByTag(WpDoubler());
+    if (!GetIsObjectValid(oDoubler))
+        return 0;
+    
+    int nEnemyCount = 0;
+    string sEnemyColor = OpponentColor(oPC);
+    
+    if (sEnemyColor == "")
+        return 0;
+    
+    // Check each enemy individually (no arrays in NWScript)
+    object oEnemy;
+    
+    // Enemy Right Wizard (Index 1)
+    oEnemy = GetObjectByTag("NPC_" + sEnemyColor + "_1");
+    if (GetIsObjectValid(oEnemy) && GetDistanceBetween(oEnemy, oDoubler) < 3.0)
+        nEnemyCount++;
+    
+    // Enemy Right Cleric (Index 2)
+    oEnemy = GetObjectByTag("NPC_" + sEnemyColor + "_2");
+    if (GetIsObjectValid(oEnemy) && GetDistanceBetween(oEnemy, oDoubler) < 3.0)
+        nEnemyCount++;
+    
+    // Enemy Right Fighter (Index 3)
+    oEnemy = GetObjectByTag("NPC_" + sEnemyColor + "_3");
+    if (GetIsObjectValid(oEnemy) && GetDistanceBetween(oEnemy, oDoubler) < 3.0)
+        nEnemyCount++;
+    
+    // Enemy Master (Index 4)
+    oEnemy = GetObjectByTag("NPC_" + sEnemyColor + "_4");
+    if (GetIsObjectValid(oEnemy) && GetDistanceBetween(oEnemy, oDoubler) < 3.0)
+        nEnemyCount++;
+    
+    // Enemy Left Fighter (Index 5)
+    oEnemy = GetObjectByTag("NPC_" + sEnemyColor + "_5");
+    if (GetIsObjectValid(oEnemy) && GetDistanceBetween(oEnemy, oDoubler) < 3.0)
+        nEnemyCount++;
+    
+    // Enemy Left Cleric (Index 6)
+    oEnemy = GetObjectByTag("NPC_" + sEnemyColor + "_6");
+    if (GetIsObjectValid(oEnemy) && GetDistanceBetween(oEnemy, oDoubler) < 3.0)
+        nEnemyCount++;
+    
+    // Enemy Left Wizard (Index 7)
+    oEnemy = GetObjectByTag("NPC_" + sEnemyColor + "_7");
+    if (GetIsObjectValid(oEnemy) && GetDistanceBetween(oEnemy, oDoubler) < 3.0)
+        nEnemyCount++;
+    
+    return nEnemyCount;
+}
+
 // -----------------------------------------------------------------------------
 // SIMPLE HEALING FUNCTION
 // -----------------------------------------------------------------------------
@@ -20,6 +77,7 @@ void SimpleHealing()
     {
         // Heal ourselves
         ActionCastSpellAtObject(SPELL_CURE_LIGHT_WOUNDS, oPC); // Changed to more basic spell
+        // Other possible spells: SPELL_CURE_MODERATE_WOUNDS, SPELL_CURE_SERIOUS_WOUNDS
         return;
     }
 
@@ -52,6 +110,7 @@ void SimpleHealing()
     if (GetIsObjectValid(oInjuredTeammate))
     {
         ActionCastSpellAtObject(SPELL_CURE_LIGHT_WOUNDS, oInjuredTeammate);
+        // Other possible spells: SPELL_CURE_MODERATE_WOUNDS, SPELL_CURE_SERIOUS_WOUNDS
     }
 }
 
