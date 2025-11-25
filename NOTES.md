@@ -2,7 +2,9 @@
 
 ## Main files
 
+- [`t1.nss`](./CG2526-compatible_extracted/t1.nss): Default AI script.
 - [`t5.nss`](./CG2526-compatible_extracted/t5.nss): Main AI script for our team.
+- [`our_constants.nss`](./CG2526-compatible_extracted/our_constants.nss): Helper functions for us.
 
 ## Edit in VSCode
 
