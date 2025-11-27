@@ -1,11 +1,59 @@
 # Notes
 
-## Possible adaptive strategies
+## Table of Contents
 
-- Count enemies on doubler
-  We can either:
-  - Reinforce the doubler
-  - Change focus to 3rd altar
+- [Our Strategy](#our-strategy)
+- [Main files](#main-files)
+- [Edit in VSCode](#edit-in-vscode)
+  - [Extract .mod](#extract-mod)
+  - [Repack to .mod](#repack-to-mod)
+- [AI Strategies](#ai-strategies)
+  - [T1 AI](#t1-ai)
+  - [T2 - T15 AI](#t2---t15-ai)
+
+## Our Strategy
+
+Mostly defense oriented focus to have 3 potins or 2 points and doubler control.
+
+### **Core Role Assignments:**
+
+- **Left Wizard (Index 7)**: Defends left home altar
+- **Right Wizard (Index 1)**: Defends right home altar
+- **Master (Index 4) + Right Cleric (Index 2)**: Capture/defend doubler (center)
+- **Fighters (Index 3,5) + Left Cleric (Index 6)**: Attack enemy's right altar
+
+### **Emergency Response:**
+
+- **IF** enemy controls doubler **AND** has 3+ enemies on it:
+  - **Master retreats** to left home altar
+  - **Right Cleric retreats** to right home altar
+  - This prevents feeding valuable units into overwhelming odds
+
+### **Healing Strategy:**
+
+- **Clerics heal at 75% health or less** (health level 4)
+- **Self-healing first**, then nearest injured teammate
+- Uses `SPELL_CURE_LIGHT_WOUNDS`
+
+### **Movement & Combat:**
+
+- **No movement during combat** - resumes after combat ends
+- **Simple combat**: Attack valid intruders
+- **Clerics prioritize healing** over attacking in combat
+
+### Note:
+
+- We tried various strategies different strategies:
+  - Different combinations on points and doubler
+  - Focus on more aggressive offense
+  - Different healing thresholds
+
+All of these did not yield better results against the default AI in testing, then the current strategy.
+
+### **Testing Ready:**
+
+- `TestEnemyCount()` function is available (currently commented out)
+- Can be enabled to debug enemy counting on doubler
 
 ## Main files
 
