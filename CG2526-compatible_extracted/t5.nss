@@ -72,8 +72,8 @@ void SimpleHealing()
     if (!IsCleric(oPC))
         return;
 
-    // Check if we're injured (health level 2 or below = 50% health or less)
-    if (GetHealth(oPC) <= 2)
+    // Check if we're injured (health level 4)
+    if (GetHealth(oPC) <= 4)
     {
         // Heal ourselves
         ActionCastSpellAtObject(SPELL_CURE_LIGHT_WOUNDS, oPC); // Changed to more basic spell
@@ -92,7 +92,7 @@ void SimpleHealing()
         // Check if it's a teammate, not ourselves, and injured
         if (SameTeam(oCreature) &&
             oCreature != oPC &&
-            GetHealth(oCreature) <= 2) // 50% health or less
+            GetHealth(oCreature) <= 4)
         {
             float fDistance = GetDistanceToObject(oCreature);
             if (fDistance < fShortestDistance)
@@ -115,10 +115,34 @@ void SimpleHealing()
 }
 
 // -----------------------------------------------------------------------------
-// GET OBJECTIVE WAYPOINT TAG
+// GET OBJECTIVE WAYPOINT TAG - UPDATED WITH DOUBLER DEFENSE STRATEGY
 // -----------------------------------------------------------------------------
 string GetObjectiveWaypointTag( object oPC )
 {
+    string sDoublerOwner = ClaimerOf(DOUBLER);
+    string sMyColor = MyColor(oPC);
+    int nEnemiesOnDoubler = CountEnemiesOnDoubler(oPC);
+    
+    // --- EMERGENCY: Doubler under enemy control with strong presence ---
+    if (sDoublerOwner == OpponentColor(oPC) && nEnemiesOnDoubler > 2)
+    {
+        // Master retreats to left home altar for safety
+        if (IsMaster(oPC))
+        {
+            SpeakString("Too many enemies at doubler! Retreating to left altar!");
+            return WpClosestAltarLeft(oPC);
+        }
+        
+        // Right cleric retreats to right home altar for defense
+        if (IsClericRight(oPC))
+        {
+            SpeakString("Supporting home defense at right altar!");
+            return WpClosestAltarRight(oPC);
+        }
+    }
+    
+    // --- NORMAL ROLE ASSIGNMENTS ---
+    
     // --- 1. HOME ALTAR DEFENSE (One Wizard per Altar) ---
     if (IsWizardLeft(oPC))
         return WpClosestAltarLeft(oPC);
