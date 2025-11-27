@@ -62,6 +62,22 @@ int CountEnemiesOnDoubler(object oPC = OBJECT_SELF)
 }
 
 // -----------------------------------------------------------------------------
+// TEST COUNT ENEMIES FUNCTION
+// -----------------------------------------------------------------------------
+void TestEnemyCount()
+{
+    object oPC = OBJECT_SELF;
+    
+    int nEnemies = CountEnemiesOnDoubler(oPC);
+    string sEnemyColor = OpponentColor(oPC);
+    
+    SpeakString("=== ENEMY COUNT TEST ===");
+    SpeakString("Enemies on doubler: " + IntToString(nEnemies));
+    SpeakString("Enemy team color: " + sEnemyColor);
+    SpeakString("My team color: " + MyColor(oPC));
+}
+
+// -----------------------------------------------------------------------------
 // SIMPLE HEALING FUNCTION
 // -----------------------------------------------------------------------------
 void SimpleHealing()
@@ -226,6 +242,7 @@ void T5_HeartBeat()
 
     // Movement check for all characters
     ExecuteMovement();
+    // TestEnemyCount();
 }
 
 // -----------------------------------------------------------------------------
